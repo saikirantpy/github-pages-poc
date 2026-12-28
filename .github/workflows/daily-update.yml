@@ -2,8 +2,8 @@ name: Daily Auto Update
 
 on:
   schedule:
-    - cron: '30 3 * * *'   # Runs daily at 9:00 AM IST (03:30 UTC)
-  workflow_dispatch:         # Lets you trigger it manually to test
+    - cron: '*/5 * * * *'   # Minimum allowed by GitHub Actions
+  workflow_dispatch:
 
 permissions:
   contents: write
