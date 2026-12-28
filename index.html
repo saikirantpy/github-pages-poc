@@ -3,16 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GitHub Pages Instant POC</title>
+  <title>Sample Static Page</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 48px auto; padding: 0 16px; background: #0f172a; color: #f8fafc; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 24px; margin-bottom: 10px; }
+    p { color: #94a3b8; font-size: 14px; margin-bottom: 20px; }
+    button {
+      background: #38bdf8;
+      color: #082f49;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #7dd3fc; }
+    .meta { margin-top: 18px; font-size: 12px; color: #64748b; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>GitHub Pages POC is Live</h1>
-    <p>Version: <strong>v2</strong></p>
+    <span class="badge">Live Demo • v1</span>
+    <h1>Hello from GitHub Pages</h1>
+    <p>This is a simple static HTML page hosted for free. Edit <code>index.html</code>, commit changes, and the site updates automatically.</p>
+    <button onclick="updateCount()">Clicks: <span id="count">0</span></button>
+    <div class="meta">Last loaded: <span id="time"></span></div>
   </div>
+
+  <script>
+    let clicks = 0;
+    function updateCount() {
+      clicks++;
+      document.getElementById('count').textContent = clicks;
+    }
+    document.getElementById('time').textContent = new Date().toLocaleString();
+  </script>
 </body>
 </html>
