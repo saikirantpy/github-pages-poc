@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sample Static Page</title>
+  <title>GitHub Pages Live Polling Demo</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -20,63 +20,102 @@
       background: #1e293b;
       border: 1px solid #334155;
       border-radius: 14px;
-      max-width: 480px;
+      max-width: 500px;
       width: 100%;
       padding: 28px;
       text-align: center;
     }
     .badge {
       display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
       font-size: 12px;
       font-weight: 600;
       padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 14px;
     }
-    h1 { font-size: 24px; margin-bottom: 10px; }
-    p { color: #94a3b8; font-size: 14px; margin-bottom: 20px; }
+    h1 { font-size: 22px; margin-bottom: 8px; }
+    p { color: #94a3b8; font-size: 14px; margin-bottom: 16px; }
+    .stats {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 13px;
+      text-align: left;
+      margin-bottom: 18px;
+      line-height: 1.8;
+    }
     button {
       background: #38bdf8;
       color: #082f49;
       border: none;
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-radius: 8px;
       font-weight: 600;
       cursor: pointer;
     }
     button:hover { background: #7dd3fc; }
-    .meta { margin-top: 18px; font-size: 12px; color: #64748b; }
   </style>
 </head>
 <body>
-<div class="card">
-    <span class="badge" id="status">Loading...</span>
-    <h1>Hello from GitHub Pages</h1>
-    <p>This page updates automatically via GitHub Actions.</p>
-    <p><strong>Auto Run Count:</strong> <span id="count">--</span></p>
-    <div class="meta">Last auto-update: <span id="time">--</span></div>
+  <div class="card">
+    <span class="badge" id="status">LIVE • Every 60s</span>
+    <h1>Auto-Updating Static Page</h1>
+    <p>Hosted on GitHub Pages with client-side JavaScript polling (no GitHub Actions needed).</p>
+
+    <div class="stats">
+      <div><strong>Last Checked:</strong> <span id="time">--</span></div>
+      <div><strong>Total Refreshes:</strong> <span id="count">0</span></div>
+      <div><strong>Next Refresh In:</strong> <span id="countdown">60</span>s</div>
+      <div><strong>Sample API Status:</strong> <span id="api-result">Checking...</span></div>
+    </div>
+
+    <button onclick="manualRefresh()">Refresh Now</button>
   </div>
 
   <script>
-    fetch('./data.json?t=' + Date.now())
-      .then(r => r.json())
-      .then(d => {
-        document.getElementById('status').textContent = d.status;
-        document.getElementById('count').textContent = d.run_count;
-        document.getElementById('time').textContent = d.updated_at;
-      });
-  </script>
+    const INTERVAL_SEC = 60;
+    let refreshes = 0;
+    let secondsLeft = INTERVAL_SEC;
 
-  <script>
-    let clicks = 0;
-    function updateCount() {
-      clicks++;
-      document.getElementById('count').textContent = clicks;
+    async function fetchLiveData() {
+      const timeEl = document.getElementById('time');
+      const countEl = document.getElementById('count');
+      const apiEl = document.getElementById('api-result');
+
+      try {
+        // Replace this URL with any real API endpoint later
+        const res = await fetch('https://api.github.com/status?t=' + Date.now());
+        const okText = res.ok ? 'OK (HTTP ' + res.status + ')' : 'Error (HTTP ' + res.status + ')';
+        apiEl.textContent = okText;
+      } catch (err) {
+        apiEl.textContent = 'Offline / Blocked';
+      }
+
+      refreshes++;
+      countEl.textContent = refreshes;
+      timeEl.textContent = new Date().toLocaleTimeString();
+      secondsLeft = INTERVAL_SEC;
     }
-    document.getElementById('time').textContent = new Date().toLocaleString();
+
+    function manualRefresh() {
+      fetchLiveData();
+    }
+
+    // Run immediately on page load
+    fetchLiveData();
+
+    // Fetch every 60 seconds
+    setInterval(fetchLiveData, INTERVAL_SEC * 1000);
+
+    // Update the countdown every 1 second
+    setInterval(() => {
+      secondsLeft = Math.max(0, secondsLeft - 1);
+      document.getElementById('countdown').textContent = secondsLeft;
+    }, 1000);
   </script>
 </body>
 </html>
