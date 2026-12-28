@@ -52,13 +52,23 @@
   </style>
 </head>
 <body>
-  <div class="card">
-    <span class="badge">Live Demo • v1</span>
+<div class="card">
+    <span class="badge" id="status">Loading...</span>
     <h1>Hello from GitHub Pages</h1>
-    <p>This is a simple static HTML page hosted for free. Edit <code>index.html</code>, commit changes, and the site updates automatically.</p>
-    <button onclick="updateCount()">Clicks: <span id="count">0</span></button>
-    <div class="meta">Last loaded: <span id="time"></span></div>
+    <p>This page updates automatically via GitHub Actions.</p>
+    <p><strong>Auto Run Count:</strong> <span id="count">--</span></p>
+    <div class="meta">Last auto-update: <span id="time">--</span></div>
   </div>
+
+  <script>
+    fetch('./data.json?t=' + Date.now())
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('status').textContent = d.status;
+        document.getElementById('count').textContent = d.run_count;
+        document.getElementById('time').textContent = d.updated_at;
+      });
+  </script>
 
   <script>
     let clicks = 0;
